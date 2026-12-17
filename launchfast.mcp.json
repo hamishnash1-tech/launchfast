@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "launchfast": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./server.mjs"
+      ],
+      "env": {},
+      "description": "Ship an app: detect its surfaces, score the production checklist, run the steps, and track what needs a human.",
+      "timeout": 120000
+    }
+  }
+}
