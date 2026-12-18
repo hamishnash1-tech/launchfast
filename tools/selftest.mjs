@@ -74,6 +74,12 @@ if (!minimaxShape && !portableShape) {
 const jsonFiles = minimaxShape
   ? ['.minimax-plugin/plugin.json', 'launchfast.mcp.json', 'hooks/hooks.json']
   : ['plugin.json', 'mcp.json', '.claude-plugin/plugin.json'];
+if (minimaxShape) {
+  // The Marketplace intake does not accept the hooks field or a Hook JSON
+  // file, so the submission package ships without one.
+  const manifest = JSON.parse(await readFile(jsonFiles[0], 'utf8'));
+  if (!manifest.hooks) jsonFiles.pop();
+}
 for (const rel of jsonFiles) {
   const file = path.join(root, rel);
   if (!existsSync(file)) { problems.push(`missing ${rel}`); continue; }

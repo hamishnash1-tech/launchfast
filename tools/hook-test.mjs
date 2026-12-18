@@ -25,8 +25,10 @@ for (const candidate of HOOK_CANDIDATES) {
   try { await access(candidate); hookPath = candidate; break; } catch { /* try the next one */ }
 }
 if (!hookPath) {
-  console.error(`No SessionStart hook found under ${packageRoot}`);
-  process.exit(1);
+  // The Marketplace package ships without a SessionStart hook - the intake
+  // does not accept one. That is not a failure.
+  console.log('skipped: this package has no SessionStart hook');
+  process.exit(0);
 }
 
 const failures = [];

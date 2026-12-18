@@ -50,6 +50,23 @@ for (const dir of SHARED_DIRS) {
   await cp(path.join(packageRoot, dir), path.join(outDir, dir), { recursive: true });
 }
 
+// The README is shared, but this build has a different package layout. Say so
+// at the top so nobody reads the MiniMax table below and gets confused.
+const readmePath = path.join(outDir, 'README.md');
+const readme = await readFile(readmePath, 'utf8');
+const titleEnd = readme.indexOf('\n');
+await writeFile(readmePath, `${readme.slice(0, titleEnd)}
+
+> **This is the portable build of Launchfast.** The canonical source is
+> ${REPOSITORY} - see it for the history, the issues and the MiniMax-format
+> package that the MiniMax Marketplace and local installs use.
+>
+> This copy uses the portable Agent Plugins 1.0 layout: a root
+> \`plugin.json\`, an \`mcp.json\`, and mcode 0.4.0+ inline hooks in
+> \`.claude-plugin/plugin.json\`. The code is identical to the canonical
+> package; only the manifests differ.
+${readme.slice(titleEnd)}`, 'utf8');
+
 // The hook script moves to the path the mcode 0.4.0+ spec expects.
 await mkdir(path.join(outDir, 'io.minimax.mcode', 'hooks', 'scripts'), { recursive: true });
 await cp(

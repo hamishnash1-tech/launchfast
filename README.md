@@ -151,27 +151,33 @@ tools/generalise-test.mjs     the twenty-shape generalisation suite
 tools/mcp-test.mjs            MCP protocol smoke test
 tools/hook-test.mjs           SessionStart hook test
 tools/build-portable.mjs      build the portable twin
+tools/build-marketplace.mjs   build the Marketplace package
 ```
 
-## Two package shapes
+## Package shapes
 
-The code is the same in both. Only the manifests differ, and they are
+The code is the same in all three. Only the manifests differ, and they are
 generated from this package's own manifest so they cannot drift.
 
 | Shape | Manifests | Where it is used |
 |---|---|---|
-| MiniMax | `.minimax-plugin/plugin.json`, `launchfast.mcp.json`, `hooks/hooks.json` | the local install, and the MiniMax Marketplace |
+| Local | `.minimax-plugin/plugin.json` with `hooks` and `darkIcon` | the local install, and this repository |
+| Marketplace | `.minimax-plugin/plugin.json` without `hooks` or `darkIcon` | the MiniMax Marketplace |
 | Portable | `plugin.json`, `mcp.json`, `.claude-plugin/plugin.json` | the community plugin registry, and mcode 0.4.0+ |
 
-They cannot live in one package: a root `plugin.json` takes precedence over
-`.minimax-plugin/plugin.json` in the Desktop runtime, so shipping both would
-silently shadow the MiniMax manifest.
+The local and Marketplace shapes cannot live in one package: the Marketplace
+intake does not accept the `hooks` manifest field, a Hook JSON file, or a
+`darkIcon`, and it rejects files that depend on the executable bit.
 
 ```bash
-node tools/build-portable.mjs /tmp/launchfast-portable
+node tools/build-marketplace.mjs ../launchfast-marketplace.zip   # the Marketplace package
+node tools/build-portable.mjs /tmp/launchfast-portable            # the portable twin
 ```
 
-builds the portable twin. The self-test understands both shapes and checks
+Both scripts check their own output: the Marketplace builder refuses to emit
+an archive with a hook, a dark icon or an executable file, and the portable
+builder writes the three manifests from this package's manifest so the two
+can never drift. The self-test understands all three shapes and checks
 whichever contract applies.
 
 ## Tests
