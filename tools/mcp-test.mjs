@@ -7,6 +7,8 @@
 // Run it: node tools/mcp-test.mjs [path/to/package]
 
 import { spawn } from 'node:child_process';
+import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -61,7 +63,16 @@ const expected = ['launchfast_dashboard', 'launchfast_manual', 'launchfast_needs
 check('tools/list returns the 7 tools', names.length === expected.length && expected.every((n) => names.includes(n)), names.join(', '));
 check('every tool has a description', (tools.result?.tools ?? []).every((t) => typeof t.description === 'string' && t.description.length > 0));
 
-const fixture = process.argv[3] ?? process.cwd();
+// A fixture project, so the test never depends on the directory it runs in
+// and never writes state into somebody's repository.
+const fixtureRoot = await mkdtemp(path.join(tmpdir(), 'launchfast-mcp-'));
+const fixture = path.join(fixtureRoot, 'sampleapp');
+await mkdir(path.join(fixture, 'app'), { recursive: true });
+await writeFile(path.join(fixture, 'package.json'), JSON.stringify({
+  name: 'sampleapp',
+  dependencies: { next: '15.0.0', react: '19.0.0' },
+}), 'utf8');
+await writeFile(path.join(fixture, 'app', 'page.tsx'), 'export default function Page() { return null }\n', 'utf8');
 const call = async (name, args = {}) => {
   const response = await send('tools/call', { name, arguments: args });
   if (response.error) return { error: response.error };
@@ -87,6 +98,7 @@ check('report mentions no secret value', !/"(value|password|secret)"\s*:\s*"[^"]
 
 child.stdin.end();
 await new Promise((resolve) => child.on('close', resolve));
+await rm(fixtureRoot, { recursive: true, force: true });
 
 if (failures.length) {
   console.log(`\n${failures.length} MCP check(s) failed: ${failures.join(', ')}`);
