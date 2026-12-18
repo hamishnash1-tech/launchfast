@@ -23,7 +23,8 @@
 //
 // Run it: node tools/build-portable.mjs [output-dir]
 
-import { cp, existsSync, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
