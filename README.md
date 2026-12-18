@@ -191,6 +191,70 @@ redacted. The hook test drives `hooks/session-start.mjs` with real stdin and
 asserts it stays silent without state, injects the summary with it, and fails
 open on malformed input.
 
+## Example prompt
+
+> Ship this app - what does it still need?
+
+## Expected result
+
+A readiness score, the surfaces it found, and a short list of what is
+missing - each with the exact command or URL that closes it:
+
+```
+sampleapp - 61% ready (17/28 checks)
+Surfaces: iOS app, Android app
+  done: 17
+  missing: 2
+  manual: 5
+  blocked: 2
+  unknown: 2
+```
+
+`launchfast plan` gives the full 39-item checklist, `launchfast needs` only
+the outstanding work, and `launchfast dashboard` writes a Mission Control
+page with the score, what is live, and the six things that need a human.
+
+## Requirements
+
+Node 22 or newer. Nothing else is required to install it, and nothing is
+fetched at run time.
+
+Everything below is optional. The plugin probes for it and tells you what is
+missing instead of failing.
+
+| Executable | Used for |
+|---|---|
+| `vercel`, `netlify`, `wrangler`, `firebase` | hosting a web app |
+| `xcodebuild`, `xcrun altool`, `xcrun notarytool` | iOS and macOS builds, signing, notarisation |
+| `fastlane`, `gradle` | Android builds and store submission |
+| `eas`, `expo` | Expo builds |
+| `stripe` | products, prices and webhooks |
+| `gh` | CI, releases and pull requests |
+
+Accounts the plugin will never create for you, because they are legal and
+financial acts for a named person or company: a hosting account, a Stripe
+account, an Apple Developer Program membership, a Google Play Console
+account, and a domain.
+
+## Network and data
+
+Launchfast itself has no server, no account and no licence key. It talks to:
+
+- **the platform CLIs you already have** - `vercel`, `wrangler`, `fastlane`
+  and the rest. Those make their own network calls under your own accounts.
+  Launchfast never sees your credentials for them.
+- **the npm registry** - only when you run the dependency-audit step, and
+  only to fetch advisory data.
+
+It sends nothing anywhere else. There is no analytics, no telemetry, no
+crash reporting and no phone-home.
+
+It reads your project's files: package manifests, lockfiles, CI workflows,
+legal documents and Xcode projects. **It never opens a `.env` file** and
+never reads a credential value - it names the file and the key.
+
+It writes to `.launchfast/` inside your project and nowhere else.
+
 ## State
 
 State lives in the **user's project**, never in the plugin:
