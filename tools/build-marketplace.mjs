@@ -14,7 +14,7 @@
 //
 // Run it: node tools/build-marketplace.mjs [output.zip]
 
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile, chmod } from 'node:fs/promises';
+import { cp, existsSync, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile, chmod } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,6 +22,13 @@ import { fileURLToPath } from 'node:url';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outZip = path.resolve(process.argv[2] ?? path.join(packageRoot, '..', 'launchfast-marketplace.zip'));
+
+const sourceManifest = path.join(packageRoot, '.minimax-plugin', 'plugin.json');
+if (!existsSync(sourceManifest)) {
+  // This is the portable build, which has no MiniMax manifest to rewrite.
+  console.log('skipped: this package has no .minimax-plugin/plugin.json');
+  process.exit(0);
+}
 
 // Everything the package needs at run time. The hook, the dark icon and the
 // CI workflow are deliberately absent.

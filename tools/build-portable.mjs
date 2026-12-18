@@ -23,14 +23,22 @@
 //
 // Run it: node tools/build-portable.mjs [output-dir]
 
-import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { cp, existsSync, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.resolve(process.argv[2] ?? path.join(packageRoot, '.portable-build'));
 
-const manifest = JSON.parse(await readFile(path.join(packageRoot, '.minimax-plugin', 'plugin.json'), 'utf8'));
+const sourceManifest = path.join(packageRoot, '.minimax-plugin', 'plugin.json');
+if (!existsSync(sourceManifest)) {
+  // This is already the portable build - there is no MiniMax manifest to
+  // rewrite, so there is nothing to rebuild.
+  console.log('skipped: this package has no .minimax-plugin/plugin.json');
+  process.exit(0);
+}
+
+const manifest = JSON.parse(await readFile(sourceManifest, 'utf8'));
 const { name, version, description, author, displayName } = manifest;
 
 const REPOSITORY = 'https://github.com/hamishnash1-tech/launchfast';
