@@ -42,8 +42,8 @@ if (!existsSync(sourceManifest)) {
 const manifest = JSON.parse(await readFile(sourceManifest, 'utf8'));
 const { name, version, description, author, displayName } = manifest;
 
-const REPOSITORY = 'https://github.com/hamishnash1-tech/launchfast';
-const HOMEPAGE = 'https://github.com/hamishnash1-tech/launchfast#readme';
+const REPOSITORY = 'https://github.com/hamishnash1-tech/blitzlauncher';
+const HOMEPAGE = 'https://github.com/hamishnash1-tech/blitzlauncher#readme';
 
 // Files copied verbatim from the MiniMax package into the portable twin.
 const SHARED_FILES = ['server.mjs', 'icon.png', 'icon-dark.png', 'README.md', 'LICENSE'];
@@ -66,7 +66,7 @@ const readme = await readFile(readmePath, 'utf8');
 const titleEnd = readme.indexOf('\n');
 await writeFile(readmePath, `${readme.slice(0, titleEnd)}
 
-> **This is the portable build of Launchfast.** The canonical source is
+> **This is the portable build of Blitzlauncher.** The canonical source is
 > ${REPOSITORY} - see it for the history, the issues and the MiniMax-format
 > package that the MiniMax Marketplace and local installs use.
 >

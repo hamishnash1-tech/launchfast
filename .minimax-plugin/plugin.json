@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "name": "launchfast",
-  "displayName": "Launchfast",
+  "name": "blitzlauncher",
+  "displayName": "Blitzlauncher",
   "version": "1.0.0",
   "description": "Take an app from \"it runs on my machine\" to shipped: detect every surface, score a 39-item production checklist, wire hosting, CI, signing, distribution, payments, analytics and legal, then track what still needs a human.",
   "author": "Hamish Nash",
@@ -15,7 +15,7 @@
   ],
   "apps": [],
   "mcpServers": [
-    "launchfast.mcp.json"
+    "blitzlauncher.mcp.json"
   ],
   "skills": [
     "skills/ship-app/SKILL.md",

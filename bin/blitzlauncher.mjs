@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Launchfast CLI.
+// Blitzlauncher CLI.
 //
 // The MCP server is the primary interface; this CLI is the fallback for
 // environments where the MCP server is not loaded, and the one the SessionStart
@@ -39,17 +39,17 @@ function out(text) {
 
 async function main() {
   if (wantsHelp) {
-    out(`launchfast - take an app from "it runs on my machine" to shipped.
+    out(`blitzlauncher - take an app from "it runs on my machine" to shipped.
 
 Usage:
-  launchfast detect                 list the shippable surfaces in this project
-  launchfast status                 readiness score and what is live
-  launchfast plan                   the full production checklist
-  launchfast needs                  only the outstanding work
-  launchfast run <step-id>          run one checklist step
-  launchfast report                 redacted diagnostics, safe to paste
-  launchfast dashboard              generate Mission Control
-  launchfast manual add|done ...    track a step only a human can do
+  blitzlauncher detect                 list the shippable surfaces in this project
+  blitzlauncher status                 readiness score and what is live
+  blitzlauncher plan                   the full production checklist
+  blitzlauncher needs                  only the outstanding work
+  blitzlauncher run <step-id>          run one checklist step
+  blitzlauncher report                 redacted diagnostics, safe to paste
+  blitzlauncher dashboard              generate Mission Control
+  blitzlauncher manual add|done ...    track a step only a human can do
 
 Flags: --json, --dry-run, --help
 
@@ -73,7 +73,7 @@ Every command works on the current directory, or pass --project <dir>.
       if (asJson) return out(JSON.stringify(s, null, 2));
       out(`${s.project} - ${s.score}% ready (${s.done}/${s.total} checks)`);
       out(`Surfaces: ${s.surfaces.map((x) => x.label).join(', ') || 'none detected'}`);
-      if (!s.total) out('There is nothing to ship here yet - run `launchfast detect` to see what was looked for.');
+      if (!s.total) out('There is nothing to ship here yet - run `blitzlauncher detect` to see what was looked for.');
       for (const [k, v] of Object.entries(s.byStatus)) out(`  ${k}: ${v}`);
       if (s.live.length) for (const l of s.live) out(`Live: ${l.url}`);
       if (s.waitingOnHuman) out(`Waiting on a human: ${s.waitingOnHuman} step(s)`);
@@ -118,8 +118,8 @@ Every command works on the current directory, or pass --project <dir>.
     case 'run': {
       const step = args[1];
       if (!step) {
-        out('Usage: launchfast run <step-id> [--dry-run] [--json]');
-        out('Run `launchfast plan` to list the valid step ids.');
+        out('Usage: blitzlauncher run <step-id> [--dry-run] [--json]');
+        out('Run `blitzlauncher plan` to list the valid step ids.');
         process.exitCode = 1;
         return undefined;
       }
@@ -192,17 +192,17 @@ Every command works on the current directory, or pass --project <dir>.
     }
 
     default:
-      out(`launchfast - take an app from "it runs on my machine" to shipped.
+      out(`blitzlauncher - take an app from "it runs on my machine" to shipped.
 
 Usage:
-  launchfast detect                 list the shippable surfaces in this project
-  launchfast status                 readiness score and what is live
-  launchfast plan                   the full production checklist
-  launchfast needs                  only the outstanding work
-  launchfast run <step-id>          run one checklist step
-  launchfast report                 redacted diagnostics, safe to paste
-  launchfast dashboard              generate Mission Control
-  launchfast manual add|done ...    track a step only a human can do
+  blitzlauncher detect                 list the shippable surfaces in this project
+  blitzlauncher status                 readiness score and what is live
+  blitzlauncher plan                   the full production checklist
+  blitzlauncher needs                  only the outstanding work
+  blitzlauncher run <step-id>          run one checklist step
+  blitzlauncher report                 redacted diagnostics, safe to paste
+  blitzlauncher dashboard              generate Mission Control
+  blitzlauncher manual add|done ...    track a step only a human can do
 
 Flags: --json, --dry-run
 `);

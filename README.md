@@ -1,4 +1,4 @@
-# Launchfast
+# Blitzlauncher
 
 A MiniMax Code plugin that takes an app from "it runs on my machine" to
 shipped: it detects what the project actually is, scores it against a
@@ -13,7 +13,7 @@ differences that matter:
   cannot be copied. Here the whole playbook lives in this repository. It works
   offline.
 - **No slash commands.** MiniMax Code does not expose Claude's `commands`
-  capability, so there is no `/launchfast:onboard`. The entry point is a Skill
+  capability, so there is no `/blitzlauncher:onboard`. The entry point is a Skill
   that activates on intent.
 - **It runs on what you already have.** Every step drives the platform CLIs
   that ship with the tools - `vercel`, `wrangler`, `fastlane`, `xcodebuild`,
@@ -22,13 +22,13 @@ differences that matter:
 ## Install
 
 ```bash
-git clone https://github.com/hamishnash1-tech/launchfast.git
-cd launchfast
+git clone https://github.com/hamishnash1-tech/blitzlauncher.git
+cd blitzlauncher
 ./tools/install.sh
 ```
 
-That copies the package into `~/.minimax/plugins/launchfast/` and links
-`~/.local/bin/launchfast`. Restart MiniMax Code Desktop and ask it
+That copies the package into `~/.minimax/plugins/blitzlauncher/` and links
+`~/.local/bin/blitzlauncher`. Restart MiniMax Code Desktop and ask it
 *"Ship this app - what does it still need?"*
 
 Use `--data-dir DIR` to install into another MiniMax Code data directory and
@@ -86,53 +86,53 @@ scored gap, not a crash.
 
 | Tool | What it does |
 |---|---|
-| `launchfast_status` | readiness score, detected surfaces, what is live |
-| `launchfast_plan` | the full checklist with every item's status and fix |
-| `launchfast_needs` | outstanding work plus the human steps |
-| `launchfast_run` | run one checklist step |
-| `launchfast_report` | redacted diagnostics, safe to paste |
-| `launchfast_dashboard` | write `.launchfast/dashboard.html` |
-| `launchfast_manual` | track a step only a human can do |
+| `blitzlauncher_status` | readiness score, detected surfaces, what is live |
+| `blitzlauncher_plan` | the full checklist with every item's status and fix |
+| `blitzlauncher_needs` | outstanding work plus the human steps |
+| `blitzlauncher_run` | run one checklist step |
+| `blitzlauncher_report` | redacted diagnostics, safe to paste |
+| `blitzlauncher_dashboard` | write `.blitzlauncher/dashboard.html` |
+| `blitzlauncher_manual` | track a step only a human can do |
 
 The same engine is available as a CLI for environments where the MCP server is
 not loaded:
 
 ```bash
-launchfast status                 # where this project stands
-launchfast plan                   # the full production checklist
-launchfast needs                  # only the outstanding work
-launchfast run builds.ci          # run one checklist step
-launchfast report                 # redacted diagnostics, safe to paste
-launchfast dashboard              # generate Mission Control
-launchfast --help                 # every command
+blitzlauncher status                 # where this project stands
+blitzlauncher plan                   # the full production checklist
+blitzlauncher needs                  # only the outstanding work
+blitzlauncher run builds.ci          # run one checklist step
+blitzlauncher report                 # redacted diagnostics, safe to paste
+blitzlauncher dashboard              # generate Mission Control
+blitzlauncher --help                 # every command
 ```
 
 It works on the current directory, or on any project with `--project <dir>`:
 
 ```bash
-launchfast status --project ~/code/other-app
+blitzlauncher status --project ~/code/other-app
 ```
 
-The launcher is a symlink at `~/.local/bin/launchfast` pointing at
-`bin/launchfast.mjs` in this package, so it stays in step with the plugin.
+The launcher is a symlink at `~/.local/bin/blitzlauncher` pointing at
+`bin/blitzlauncher.mjs` in this package, so it stays in step with the plugin.
 
 ## Secret handling
 
 Every value that looks like a credential is replaced before it can reach a
-model, a log or a chat message. `launchfast_report` is redacted by
+model, a log or a chat message. `blitzlauncher_report` is redacted by
 construction, so it is safe to paste in public. The plugin names the **file**
 and the **key name**, never the value - and it never opens a `.env` at all.
 
 The one place a secret has to land is the Stripe webhook signing secret, which
-is written to `.launchfast/stripe-webhook-secret` and added to `.gitignore`.
+is written to `.blitzlauncher/stripe-webhook-secret` and added to `.gitignore`.
 
 ## Layout
 
 ```
 .minimax-plugin/plugin.json   the manifest
-launchfast.mcp.json            the MCP server declaration
+blitzlauncher.mcp.json            the MCP server declaration
 server.mjs                    the MCP server (stdio, no dependencies)
-bin/launchfast.mjs             the CLI
+bin/blitzlauncher.mjs             the CLI
 hooks/session-start.mjs       injects project status at session start
 lib/
   engine.mjs                  the API both surfaces call
@@ -141,7 +141,7 @@ lib/
   steps.mjs                   the runners
   templates.mjs               everything it writes
   dashboard.mjs               Mission Control
-  state.mjs                   .launchfast/state.json and STATUS.md
+  state.mjs                   .blitzlauncher/state.json and STATUS.md
   exec.mjs                    safe command execution
   redact.mjs                  the secret choke point
 skills/                       ship-app, release-to-stores, mission-control, ship-doctor
@@ -170,8 +170,8 @@ intake does not accept the `hooks` manifest field, a Hook JSON file, or a
 `darkIcon`, and it rejects files that depend on the executable bit.
 
 ```bash
-node tools/build-marketplace.mjs ../launchfast-marketplace.zip   # the Marketplace package
-node tools/build-portable.mjs /tmp/launchfast-portable            # the portable twin
+node tools/build-marketplace.mjs ../blitzlauncher-marketplace.zip   # the Marketplace package
+node tools/build-portable.mjs /tmp/blitzlauncher-portable            # the portable twin
 ```
 
 Both scripts check their own output: the Marketplace builder refuses to emit
@@ -216,8 +216,8 @@ Surfaces: iOS app, Android app
   unknown: 2
 ```
 
-`launchfast plan` gives the full 39-item checklist, `launchfast needs` only
-the outstanding work, and `launchfast dashboard` writes a Mission Control
+`blitzlauncher plan` gives the full 39-item checklist, `blitzlauncher needs` only
+the outstanding work, and `blitzlauncher dashboard` writes a Mission Control
 page with the score, what is live, and the six things that need a human.
 
 ## Requirements
@@ -244,11 +244,11 @@ account, and a domain.
 
 ## Network and data
 
-Launchfast itself has no server, no account and no licence key. It talks to:
+Blitzlauncher itself has no server, no account and no licence key. It talks to:
 
 - **the platform CLIs you already have** - `vercel`, `wrangler`, `fastlane`
   and the rest. Those make their own network calls under your own accounts.
-  Launchfast never sees your credentials for them.
+  Blitzlauncher never sees your credentials for them.
 - **the npm registry** - only when you run the dependency-audit step, and
   only to fetch advisory data.
 
@@ -259,16 +259,16 @@ It reads your project's files: package manifests, lockfiles, CI workflows,
 legal documents and Xcode projects. **It never opens a `.env` file** and
 never reads a credential value - it names the file and the key.
 
-It writes to `.launchfast/` inside your project and nowhere else.
+It writes to `.blitzlauncher/` inside your project and nowhere else.
 
 ## State
 
 State lives in the **user's project**, never in the plugin:
 
 ```
-.launchfast/state.json      machine-owned, written only by the engine
-.launchfast/STATUS.md       derived, regenerated on every write
-.launchfast/dashboard.html  derived, regenerated on demand
+.blitzlauncher/state.json      machine-owned, written only by the engine
+.blitzlauncher/STATUS.md       derived, regenerated on every write
+.blitzlauncher/dashboard.html  derived, regenerated on demand
 ```
 
 ## Licence

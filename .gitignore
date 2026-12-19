@@ -1,5 +1,5 @@
 .DS_Store
 node_modules/
 
-# Launchfast writes its own state into the project it is pointed at.
-.launchfast/
+# Blitzlauncher writes its own state into the project it is pointed at.
+.blitzlauncher/

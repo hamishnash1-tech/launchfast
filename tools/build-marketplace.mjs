@@ -22,7 +22,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const outZip = path.resolve(process.argv[2] ?? path.join(packageRoot, '..', 'launchfast-marketplace.zip'));
+const outZip = path.resolve(process.argv[2] ?? path.join(packageRoot, '..', 'blitzlauncher-marketplace.zip'));
 
 const sourceManifest = path.join(packageRoot, '.minimax-plugin', 'plugin.json');
 if (!existsSync(sourceManifest)) {
@@ -33,10 +33,10 @@ if (!existsSync(sourceManifest)) {
 
 // Everything the package needs at run time. The hook, the dark icon and the
 // CI workflow are deliberately absent.
-const INCLUDED_FILES = ['icon.png', 'launchfast.mcp.json', 'server.mjs', 'README.md', 'LICENSE'];
+const INCLUDED_FILES = ['icon.png', 'blitzlauncher.mcp.json', 'server.mjs', 'README.md', 'LICENSE'];
 const INCLUDED_DIRS = ['lib', 'bin', 'skills', 'tools'];
 
-const stage = await mkdtemp(path.join(os.tmpdir(), 'launchfast-marketplace-'));
+const stage = await mkdtemp(path.join(os.tmpdir(), 'blitzlauncher-marketplace-'));
 
 await mkdir(path.join(stage, '.minimax-plugin'), { recursive: true });
 const source = JSON.parse(await readFile(path.join(packageRoot, '.minimax-plugin', 'plugin.json'), 'utf8'));

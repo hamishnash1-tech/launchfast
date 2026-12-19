@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Launchfast MCP server.
+// Blitzlauncher MCP server.
 //
 // A small, dependency-free JSON-RPC 2.0 server speaking MCP over stdio.
 // Messages are newline-delimited JSON, one object per line.
@@ -10,7 +10,7 @@ import { status, plan, needs, runStep, report, dashboard, manual } from './lib/e
 import { redact } from './lib/redact.mjs';
 
 const PROTOCOL_VERSION = '2025-06-18';
-const SERVER_INFO = { name: 'launchfast', version: '1.0.0' };
+const SERVER_INFO = { name: 'blitzlauncher', version: '1.0.0' };
 
 const dirSchema = {
   type: 'string',
@@ -19,23 +19,23 @@ const dirSchema = {
 
 const TOOLS = [
   {
-    name: 'launchfast_status',
+    name: 'blitzlauncher_status',
     description: 'Get the shipping readiness of a project: detected surfaces, checklist score, what is live, and what is still outstanding. Use this first when the user asks where a project stands.',
     inputSchema: { type: 'object', properties: { projectDir: dirSchema } },
   },
   {
-    name: 'launchfast_plan',
+    name: 'blitzlauncher_plan',
     description: 'Get the full production checklist for a project with every item, its area, status and the exact command that fixes it. Use when the user asks what it would take to ship.',
     inputSchema: { type: 'object', properties: { projectDir: dirSchema } },
   },
   {
-    name: 'launchfast_needs',
+    name: 'blitzlauncher_needs',
     description: 'List only the outstanding work for a project, plus the steps that are waiting on a human (store enrolment, KYC, domain purchase).',
     inputSchema: { type: 'object', properties: { projectDir: dirSchema } },
   },
   {
-    name: 'launchfast_run',
-    description: 'Run one checklist step: detect a hosting target, deploy, create Stripe products, write CI workflows, generate legal documents, build and upload to TestFlight or Play, and so on. Always call launchfast_plan first so you use a real step id.',
+    name: 'blitzlauncher_run',
+    description: 'Run one checklist step: detect a hosting target, deploy, create Stripe products, write CI workflows, generate legal documents, build and upload to TestFlight or Play, and so on. Always call blitzlauncher_plan first so you use a real step id.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -47,17 +47,17 @@ const TOOLS = [
     },
   },
   {
-    name: 'launchfast_report',
+    name: 'blitzlauncher_report',
     description: 'Produce redacted diagnostics for a project: detected surfaces, tool availability and sign-in state, score, and what is outstanding. Safe to paste into a chat or a bug report.',
     inputSchema: { type: 'object', properties: { projectDir: dirSchema } },
   },
   {
-    name: 'launchfast_dashboard',
+    name: 'blitzlauncher_dashboard',
     description: 'Generate the Mission Control dashboard for a project - a single self-contained HTML file with the score ring, every checklist item by area, live URLs and the human steps.',
     inputSchema: { type: 'object', properties: { projectDir: dirSchema } },
   },
   {
-    name: 'launchfast_manual',
+    name: 'blitzlauncher_manual',
     description: 'Track a step that only a human can do. action "done" marks a waiting-on-human step complete and promotes the linked checklist item.',
     inputSchema: {
       type: 'object',
@@ -84,16 +84,16 @@ function resultFor(payload) {
 async function callTool(name, args = {}) {
   const projectDir = path.resolve(args.projectDir || process.cwd());
   switch (name) {
-    case 'launchfast_status': return resultFor(await status(projectDir));
-    case 'launchfast_plan': return resultFor(await plan(projectDir));
-    case 'launchfast_needs': return resultFor(await needs(projectDir));
-    case 'launchfast_report': return resultFor(await report(projectDir));
-    case 'launchfast_dashboard': return resultFor(await dashboard(projectDir));
-    case 'launchfast_run': {
+    case 'blitzlauncher_status': return resultFor(await status(projectDir));
+    case 'blitzlauncher_plan': return resultFor(await plan(projectDir));
+    case 'blitzlauncher_needs': return resultFor(await needs(projectDir));
+    case 'blitzlauncher_report': return resultFor(await report(projectDir));
+    case 'blitzlauncher_dashboard': return resultFor(await dashboard(projectDir));
+    case 'blitzlauncher_run': {
       const res = await runStep(projectDir, args.step, { dryRun: Boolean(args.dryRun) });
       return { ...resultFor(res), isError: !res.ok };
     }
-    case 'launchfast_manual': {
+    case 'blitzlauncher_manual': {
       const res = await manual(projectDir, args.action, {
         id: args.id,
         item: args.item,

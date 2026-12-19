@@ -49,7 +49,7 @@ function runHook(input) {
   });
 }
 
-const root = await mkdtemp(path.join(tmpdir(), 'launchfast-hook-'));
+const root = await mkdtemp(path.join(tmpdir(), 'blitzlauncher-hook-'));
 
 // 1. A project with no state at all: the hook must say nothing and exit 0.
 const bare = path.join(root, 'bare');
@@ -60,8 +60,8 @@ check('no state: silent', bareRun.out.trim() === '', JSON.stringify(bareRun.out.
 
 // 2. A project with state: the hook must inject the summary.
 const withState = path.join(root, 'with-state');
-await mkdir(path.join(withState, '.launchfast'), { recursive: true });
-await writeFile(path.join(withState, '.launchfast', 'state.json'), JSON.stringify({
+await mkdir(path.join(withState, '.blitzlauncher'), { recursive: true });
+await writeFile(path.join(withState, '.blitzlauncher', 'state.json'), JSON.stringify({
   project: { name: 'sampleapp' },
   surfaces: [{ id: 'ios', label: 'iOS app' }, { id: 'android', label: 'Android app' }],
   checks: { 'builds.ci': { status: 'done' }, 'payments.stripe': { status: 'manual' } },
@@ -86,8 +86,8 @@ check('malformed input: silent', brokenRun.out.trim() === '', JSON.stringify(bro
 
 // 4. Unreadable state must not emit nonsense.
 const badState = path.join(root, 'bad-state');
-await mkdir(path.join(badState, '.launchfast'), { recursive: true });
-await writeFile(path.join(badState, '.launchfast', 'state.json'), '{ broken', 'utf8');
+await mkdir(path.join(badState, '.blitzlauncher'), { recursive: true });
+await writeFile(path.join(badState, '.blitzlauncher', 'state.json'), '{ broken', 'utf8');
 const badRun = await runHook({ cwd: badState, source: 'startup' });
 check('broken state: exit 0', badRun.code === 0, `code ${badRun.code}`);
 check('broken state: silent', badRun.out.trim() === '', JSON.stringify(badRun.out.slice(0, 120)));

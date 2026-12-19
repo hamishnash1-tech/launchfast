@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SessionStart hook.
 //
-// If the project already has Launchfast state, tell the agent where it stands
+// If the project already has Blitzlauncher state, tell the agent where it stands
 // before the first prompt is even processed. If it does not, say nothing.
 //
 // Emits the MiniMax SessionStart shape:
@@ -30,7 +30,7 @@ async function main() {
   try { input = JSON.parse(raw || '{}'); } catch { input = {}; }
 
   const cwd = input.cwd && typeof input.cwd === 'string' ? input.cwd : process.cwd();
-  const stateFile = path.join(cwd, '.launchfast', 'state.json');
+  const stateFile = path.join(cwd, '.blitzlauncher', 'state.json');
 
   try {
     const info = await stat(stateFile);
@@ -53,14 +53,14 @@ async function main() {
   const live = (state.deployments ?? []).filter((d) => d.url).slice(0, 5);
 
   const lines = [];
-  lines.push(`Launchfast has state for this project (${state.project?.name ?? 'unknown'}).`);
+  lines.push(`Blitzlauncher has state for this project (${state.project?.name ?? 'unknown'}).`);
   if (surfaces) lines.push(`Surfaces: ${surfaces}.`);
   if (checks.length) {
     lines.push(`Checks run so far: ${done} done, ${manual} waiting on a human.`);
-    lines.push('This counts only the steps that have been run - call launchfast_plan for the full checklist.');
+    lines.push('This counts only the steps that have been run - call blitzlauncher_plan for the full checklist.');
   }
   for (const d of live) lines.push(`Live: ${d.url}${d.target ? ` (${d.target})` : ''}`);
-  lines.push('Call launchfast_status or launchfast_plan before promising anything about shipping it.');
+  lines.push('Call blitzlauncher_status or blitzlauncher_plan before promising anything about shipping it.');
 
   const context = lines.join('\n').slice(0, MAX_CONTEXT);
   process.stdout.write(`${JSON.stringify({

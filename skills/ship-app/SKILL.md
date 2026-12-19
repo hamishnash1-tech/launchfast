@@ -5,7 +5,7 @@ description: Take an app from "it runs on my machine" to shipped - detect every 
 
 # Ship an app
 
-Launchfast turns a working project into a shipped one. It is a checklist, not a
+Blitzlauncher turns a working project into a shipped one. It is a checklist, not a
 guess: every step is detected from the repository, every step is run by a tool,
 and what cannot be automated is handed to the human with exact instructions.
 
@@ -16,7 +16,7 @@ and what cannot be automated is handed to the human with exact instructions.
    stop. Never the value, not a prefix, not a length. Do not open a `.env` at
    all - the key names are in `.env.example`, and not looking is the strongest
    guarantee. A leaked key is fixed by rotating it, never by showing it.
-2. **Read the state before promising anything.** If `.launchfast/state.json`
+2. **Read the state before promising anything.** If `.blitzlauncher/state.json`
    exists, read it first. What is live, what is left and what the owner already
    answered are all recorded there.
 3. **Decide; do not make the user choose.** The CI provider, the signing model,
@@ -31,7 +31,7 @@ and what cannot be automated is handed to the human with exact instructions.
    to the user and ask.
 5. **An honest hand-off beats a guess.** When the project does not fit a
    documented path - a custom build system, bespoke signing, a host or stack
-   Launchfast does not know - do not improvise config to get past it. Record it
+   Blitzlauncher does not know - do not improvise config to get past it. Record it
    as a manual step with the reason and move on.
 6. **A human step is a real answer, not a failure.** Enrolling in the Apple
    Developer Program, creating a Stripe account, buying a domain and passing
@@ -44,15 +44,15 @@ and what cannot be automated is handed to the human with exact instructions.
 
 ### 1. Detect and plan
 
-Call `launchfast_status` first. It returns the detected surfaces, the readiness
-score and what is outstanding. Then call `launchfast_plan` for the full
+Call `blitzlauncher_status` first. It returns the detected surfaces, the readiness
+score and what is outstanding. Then call `blitzlauncher_plan` for the full
 checklist - every item, its area, its status and the exact command that fixes
 it.
 
 If the MCP tools are not loaded, the same engine is available as a CLI:
-`node <plugin-dir>/bin/launchfast.mjs status` and
-`node <plugin-dir>/bin/launchfast.mjs plan`, where `<plugin-dir>` is the
-Launchfast plugin folder.
+`node <plugin-dir>/bin/blitzlauncher.mjs status` and
+`node <plugin-dir>/bin/blitzlauncher.mjs plan`, where `<plugin-dir>` is the
+Blitzlauncher plugin folder.
 
 If **no surface is detected**, stop and tell the user what you looked for. An
 empty result means there is nothing to ship yet - do not invent a project.
@@ -78,7 +78,7 @@ decide yourself.
 
 ### 3. Execute
 
-Call `launchfast_run` with a real step id. The id comes from `launchfast_plan`.
+Call `blitzlauncher_run` with a real step id. The id comes from `blitzlauncher_plan`.
 
 Run in dependency order. The natural order is:
 
@@ -106,7 +106,7 @@ rather than improvising.
 
 ### 4. Report
 
-Call `launchfast_status` again and `launchfast_needs`. Then write the report in
+Call `blitzlauncher_status` again and `blitzlauncher_needs`. Then write the report in
 this shape:
 
 - **Live** - the URLs that work right now.
@@ -118,7 +118,7 @@ Be specific about what was NOT done. "The App Store submission is not done
 because Apple reviews every app and you have to accept the developer agreement"
 is useful. "Some things still need attention" is not.
 
-## What Launchfast will not do
+## What Blitzlauncher will not do
 
 - Create a Stripe account, an Apple Developer account or a Google Play account.
   These are legal and financial acts for a named person or company.

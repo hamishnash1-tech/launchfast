@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install Launchfast into a MiniMax Code Desktop data directory.
+# Install Blitzlauncher into a MiniMax Code Desktop data directory.
 #
-#   ./tools/install.sh                 # install into ~/.minimax/plugins/launchfast
+#   ./tools/install.sh                 # install into ~/.minimax/plugins/blitzlauncher
 #   ./tools/install.sh --data-dir DIR  # install into another data directory
 #   ./tools/install.sh --no-cli        # skip the ~/.local/bin launcher
 #
@@ -13,7 +13,7 @@
 set -euo pipefail
 
 PACKAGE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PLUGIN_NAME="launchfast"
+PLUGIN_NAME="blitzlauncher"
 DATA_DIR="${MINIMAX_DATA_DIR:-$HOME/.minimax}"
 INSTALL_CLI=1
 
@@ -58,10 +58,10 @@ mv "$STAGE" "$TARGET"
 trap - EXIT
 
 if [ "$INSTALL_CLI" -eq 1 ]; then
-  BIN_DIR="${LAUNCHFAST_BIN_DIR:-$HOME/.local/bin}"
+  BIN_DIR="${BLITZLAUNCHER_BIN_DIR:-$HOME/.local/bin}"
   mkdir -p "$BIN_DIR"
-  ln -sf "$TARGET/bin/launchfast.mjs" "$BIN_DIR/launchfast"
-  echo "  linked $BIN_DIR/launchfast"
+  ln -sf "$TARGET/bin/blitzlauncher.mjs" "$BIN_DIR/blitzlauncher"
+  echo "  linked $BIN_DIR/blitzlauncher"
   case ":$PATH:" in
     *":$BIN_DIR:"*) ;;
     *) echo "  note: $BIN_DIR is not on your PATH - add it to your shell profile" ;;

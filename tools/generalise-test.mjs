@@ -15,7 +15,7 @@ import path from 'node:path';
 import { detect } from '../lib/detect.mjs';
 import { makeContext, buildPlan, status } from '../lib/engine.mjs';
 
-const root = await mkdtemp(path.join(tmpdir(), 'launchfast-generalise-'));
+const root = await mkdtemp(path.join(tmpdir(), 'blitzlauncher-generalise-'));
 const problems = [];
 const results = [];
 
@@ -194,9 +194,9 @@ const secretDir = await scenario('with-secret', {
   }, ['web']);
   const { runStep } = await import('../lib/engine.mjs');
   await runStep(dir, 'mission.state');
-  const stateDir = path.join(dir, '.launchfast');
-  if (!existsSync(path.join(stateDir, 'state.json'))) problems.push('state-location: .launchfast/state.json was not written into the project');
-  if (existsSync(path.join(root, '..', '.launchfast'))) problems.push('state-location: state leaked outside the project');
+  const stateDir = path.join(dir, '.blitzlauncher');
+  if (!existsSync(path.join(stateDir, 'state.json'))) problems.push('state-location: .blitzlauncher/state.json was not written into the project');
+  if (existsSync(path.join(root, '..', '.blitzlauncher'))) problems.push('state-location: state leaked outside the project');
 }
 
 // 19. A project whose name contains spaces, quotes and unicode.

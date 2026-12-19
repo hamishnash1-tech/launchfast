@@ -72,7 +72,7 @@ if (!minimaxShape && !portableShape) {
   problems.push('package has neither .minimax-plugin/plugin.json nor a root plugin.json');
 }
 const jsonFiles = minimaxShape
-  ? ['.minimax-plugin/plugin.json', 'launchfast.mcp.json', 'hooks/hooks.json']
+  ? ['.minimax-plugin/plugin.json', 'blitzlauncher.mcp.json', 'hooks/hooks.json']
   : ['plugin.json', 'mcp.json', '.claude-plugin/plugin.json'];
 if (minimaxShape) {
   // The Marketplace intake does not accept the hooks field or a Hook JSON
@@ -123,7 +123,7 @@ if (minimaxShape) {
 
 // 7. The MCP server must expose the expected tools.
 const serverText = await readFile(path.join(root, 'server.mjs'), 'utf8');
-for (const tool of ['launchfast_status', 'launchfast_plan', 'launchfast_needs', 'launchfast_run', 'launchfast_report', 'launchfast_dashboard', 'launchfast_manual']) {
+for (const tool of ['blitzlauncher_status', 'blitzlauncher_plan', 'blitzlauncher_needs', 'blitzlauncher_run', 'blitzlauncher_report', 'blitzlauncher_dashboard', 'blitzlauncher_manual']) {
   if (!serverText.includes(`'${tool}'`)) problems.push(`MCP server does not expose ${tool}`);
 }
 
@@ -188,7 +188,7 @@ if (hostedLayout && manifest.name !== path.basename(root)) problems.push(`manife
   }
 
   // MCP file contract.
-  const mcpPath = path.join(root, 'launchfast.mcp.json');
+  const mcpPath = path.join(root, 'blitzlauncher.mcp.json');
   if (existsSync(mcpPath)) {
     const mcp = JSON.parse(await readFile(mcpPath, 'utf8'));
     if (mcp.schemaVersion !== 1) problems.push('MCP file schemaVersion must be 1');

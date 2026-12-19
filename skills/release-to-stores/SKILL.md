@@ -6,7 +6,7 @@ description: Submit an iOS or Android app to the App Store, TestFlight, Google P
 # Release to the stores
 
 This is the mobile half of shipping. The web half lives in `ship-app`; both
-share the same state file, so run `launchfast_status` first and work from what
+share the same state file, so run `blitzlauncher_status` first and work from what
 is already recorded.
 
 ## Standing rules
@@ -25,7 +25,7 @@ is already recorded.
 
 ## Decide the surface first
 
-`launchfast_plan` tells you which mobile surfaces exist and their flavour:
+`blitzlauncher_plan` tells you which mobile surfaces exist and their flavour:
 
 - **Native (Xcode)** - build with `xcodebuild`, sign with a development or
   distribution identity, upload with `fastlane` or `altool`.
@@ -42,7 +42,7 @@ is already recorded.
 
 ### 1. Make sure the project builds
 
-Run `launchfast_run` with `stores.ios-builds` or `stores.android-builds`. Fix
+Run `blitzlauncher_run` with `stores.ios-builds` or `stores.android-builds`. Fix
 what it reports before anything else. A build that does not compile cannot be
 uploaded, and a failed upload tells you nothing useful.
 
@@ -82,22 +82,22 @@ Tell them where to put it on disk and what to call it.
 
 ### 4. Upload
 
-- **TestFlight** - `launchfast_run stores.ios-testflight`. It writes
+- **TestFlight** - `blitzlauncher_run stores.ios-testflight`. It writes
   `fastlane/Fastfile` if there is not one, then runs `fastlane ios beta` when
   the API key is in the environment. The build lands in TestFlight and
   becomes installable by testers.
-- **Google Play** - `launchfast_run stores.android-play` runs `fastlane supply`
+- **Google Play** - `blitzlauncher_run stores.android-play` runs `fastlane supply`
   against the internal track when the service account key is present. The
   internal track is a closed test that reaches real devices without a public
   listing.
-- **Firebase App Distribution** - `launchfast_run stores.firebase-distribution`
+- **Firebase App Distribution** - `blitzlauncher_run stores.firebase-distribution`
   writes `firebase.json` and a GitHub Actions workflow. It is the fastest way
   to get a build onto real phones without touching either store, and it is a
   good first target for a new app.
 
 ### 5. The paperwork
 
-`launchfast_run legal.store-compliance` writes `STORE.md` - the pre-submission
+`blitzlauncher_run legal.store-compliance` writes `STORE.md` - the pre-submission
 checklist for both stores, including the privacy answers, the account-deletion
 requirement, In-App Purchase for digital goods on iOS, Play Billing for
 digital goods on Android, and the age rating.
@@ -122,6 +122,6 @@ Google.
 
 ## After the release
 
-Call `launchfast_run stores.firebase-distribution` or wire the release workflow
+Call `blitzlauncher_run stores.firebase-distribution` or wire the release workflow
 so every tagged commit ships. Then update the dashboard so the owner can see
 the build that is live.

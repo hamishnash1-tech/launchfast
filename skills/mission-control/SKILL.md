@@ -5,8 +5,8 @@ description: Show where a project stands - readiness score, what is live, what i
 
 # Mission Control
 
-One view of every project Launchfast has touched. State lives in
-`.launchfast/state.json` inside each project, so this works across a whole
+One view of every project Blitzlauncher has touched. State lives in
+`.blitzlauncher/state.json` inside each project, so this works across a whole
 workspace rather than only the current folder.
 
 ## Standing rules
@@ -21,14 +21,14 @@ workspace rather than only the current folder.
 
 ## The view
 
-Call `launchfast_status` for the project. It gives you:
+Call `blitzlauncher_status` for the project. It gives you:
 
 - the **score** - `done` out of `total` checks;
 - the **surfaces** - what was detected, and with which framework;
 - **live** - every deployment with its URL;
 - **waiting on a human** - how many steps need the owner.
 
-Call `launchfast_needs` for the outstanding work, and `launchfast_plan` when the
+Call `blitzlauncher_needs` for the outstanding work, and `blitzlauncher_plan` when the
 user wants the full checklist grouped by area.
 
 ## Writing the summary
@@ -58,17 +58,17 @@ Keep it to what the owner can act on. "Still open" is the useful section;
 
 ## The dashboard
 
-Call `launchfast_dashboard` to write `.launchfast/dashboard.html` - a single
+Call `blitzlauncher_dashboard` to write `.blitzlauncher/dashboard.html` - a single
 self-contained file with a score ring, every checklist item grouped by area,
 the live URLs and the human steps. It works offline and needs no build step, so
 the owner can open it directly, email it, or drop it on any static host.
 
-Refresh it after any run of `launchfast_run`, so it never lies.
+Refresh it after any run of `blitzlauncher_run`, so it never lies.
 
 ## Across several projects
 
 When the user asks about several projects at once, walk the workspace for
-`.launchfast/state.json` directories and call `launchfast_status` for each. Do
+`.blitzlauncher/state.json` directories and call `blitzlauncher_status` for each. Do
 not load one project's state into another's report - they are separate files
 with separate histories.
 

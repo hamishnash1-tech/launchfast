@@ -21,7 +21,7 @@ Find out why shipping stopped, and say it in a way the owner can act on.
 
 ## The report
 
-Call `launchfast_report`. It returns:
+Call `blitzlauncher_report`. It returns:
 
 - the project, directory, Node version and platform;
 - the git branch and remote, if it is a repository;
@@ -56,7 +56,7 @@ needs `error: cannot find symbol` or the Gradle "what went wrong" block.
 irreversible: a store account, a payment account, a domain, an app review.
 Hand it over with the URL.
 
-**A step says "unknown"** - Launchfast could not tell. Say that it could not
+**A step says "unknown"** - Blitzlauncher could not tell. Say that it could not
 tell, and name the check that was inconclusive, rather than guessing either
 way.
 
